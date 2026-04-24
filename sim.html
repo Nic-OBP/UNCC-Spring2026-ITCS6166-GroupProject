@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Network Design Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="simulator-container">
+        <div class="controls-panel">
+            <h2>1. Set Constraints (Acceptable Limits)</h2>
+            <label>Max Latency (ms): <input type="number" id="constraintLatency" value="50"></label>
+            <label>Max Packet Loss (%): <input type="number" id="constraintLoss" value="1"></label>
+
+            <h2>2. Configure Scenario</h2>
+            <label>Traffic Load (Network Utilization): 
+                <input type="range" id="trafficSlider" min="1" max="150" value="50">
+                <span id="loadDisplay">50%</span>
+            </label>
+            <button id="runSim">Update Simulation</button>
+        </div>
+
+        <div class="results-panel">
+            <h2>Simulation Results</h2>
+            <div id="stackA" class="stack-box">
+                <h3>Design A: Legacy (Cable + CUBIC)</h3>
+                <div class="metric">Latency: <span id="stackALat">--</span> ms</div>
+                <div class="metric">Loss: <span id="stackALoss">--</span> %</div>
+                <div id="stackAStatus" class="status-indicator">PENDING</div>
+            </div>
+
+            <div id="stackB" class="stack-box">
+                <h3>Design B: Modern (Fiber + QUIC/BBR)</h3>
+                <div class="metric">Latency: <span id="stackBLat">--</span> ms</div>
+                <div class="metric">Loss: <span id="stackBLoss">--</span> %</div>
+                <div id="stackBStatus" class="status-indicator">PENDING</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="sim.js"></script>
+</body>
+</html>
